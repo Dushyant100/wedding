@@ -48,9 +48,37 @@ a{color:inherit}
 <!-- ============ ACT 1: pearl envelope ============ -->
 <style>
 .stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;padding:24px 0 40px}
-.env-stage{z-index:30;background:radial-gradient(120% 80% at 50% 30%,#fbf3ee 0%,#efdfdc 55%,#e4cfcf 100%);transition:opacity .9s ease .2s,visibility 0s linear 1.1s}
+.env-stage{z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.4svh,24px);padding:calc(env(safe-area-inset-top) + 34px) 18px calc(env(safe-area-inset-bottom) + 30px);
+  background:
+    radial-gradient(55% 40% at 50% 54%,rgba(255,214,170,.22),transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23e8cd92' stroke-opacity='.10' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='28'/%3E%3Ccircle cx='56' cy='0' r='28'/%3E%3Ccircle cx='0' cy='56' r='28'/%3E%3Ccircle cx='56' cy='56' r='28'/%3E%3Ccircle cx='28' cy='28' r='28'/%3E%3Ccircle cx='28' cy='28' r='3' fill='%23e8cd92' fill-opacity='.10'/%3E%3C/g%3E%3C/svg%3E") center/56px 56px,
+    radial-gradient(130% 95% at 50% 42%,#7d5072 0%,#5a3150 48%,#2f1429 100%);
+  transition:opacity .9s ease .2s,visibility 0s linear 1.1s}
+.env-frame{position:absolute;inset:12px;border:1px solid rgba(232,205,146,.5);border-radius:6px;pointer-events:none;transition:opacity .6s}
+.env-frame::before{content:"";position:absolute;inset:5px;border:.5px solid rgba(232,205,146,.3);border-radius:3px}
+.env-frame svg{position:absolute;width:44px;height:44px;color:#e8cd92;opacity:.85}
+.env-frame .c1{left:-2px;top:-2px}.env-frame .c2{right:-2px;top:-2px;transform:scaleX(-1)}.env-frame .c3{left:-2px;bottom:-2px;transform:scaleY(-1)}.env-frame .c4{right:-2px;bottom:-2px;transform:scale(-1)}
+.env-head{position:relative;text-align:center;color:#e8cd92;transition:opacity .5s,transform .8s}
+.env-head img{width:46px;margin:0 auto 4px;filter:brightness(1.15) drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.env-head .gn{font:500 14px/1.4 var(--deva);letter-spacing:.04em}
+.env-head .sv{margin-top:6px;font:600 12px/1 var(--serif);letter-spacing:.42em;text-indent:.42em;color:#f3dfc7;opacity:.85}
+.env-foot{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .4s}
+.tap{display:inline-flex;align-items:center;gap:10px;padding:9px 20px 10px;border-radius:999px;border:1px solid rgba(232,205,146,.6);background:rgba(255,240,225,.06);color:#f6e6cf;font:italic 17px/1 var(--serif);letter-spacing:.02em;backdrop-filter:blur(2px)}
+.tap i{width:8px;height:8px;border-radius:50%;background:#e8cd92;box-shadow:0 0 0 0 rgba(232,205,146,.7);animation:tapdot 1.8s ease-out infinite}
+@keyframes tapdot{0%{box-shadow:0 0 0 0 rgba(232,205,146,.7)}100%{box-shadow:0 0 0 12px rgba(232,205,146,0)}}
+.env-foot small{font:600 11px/1 var(--serif);letter-spacing:.34em;text-indent:.34em;color:rgba(243,223,199,.7);text-transform:uppercase}
+.env-stage.opening .env-head,.env-stage.opening .env-foot{opacity:0}
+.env-stage.opening .env-head{transform:translateY(-10px)}
+.env-stage.opening .env-frame{opacity:.4}
+.scatter{position:absolute;inset:0;pointer-events:none;z-index:7}
+.pet{position:absolute;width:var(--w,22px);height:calc(var(--w,22px)*.72);border-radius:80% 10% 80% 10%;background:radial-gradient(120% 90% at 30% 30%,#fbd3df,#e79ab3 55%,#c86c8c);box-shadow:inset -2px -2px 4px rgba(120,30,60,.25),0 3px 5px rgba(20,5,15,.35);rotate:var(--r,0deg);opacity:0}
+.pet.j{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fffdf6 0 35%,#f3ead2 36% 60%,transparent 62%),conic-gradient(from 0deg,#fffaf0 0 15%,transparent 15% 20%,#fffaf0 20% 35%,transparent 35% 40%,#fffaf0 40% 55%,transparent 55% 60%,#fffaf0 60% 75%,transparent 75% 80%,#fffaf0 80% 95%,transparent 95%);box-shadow:0 2px 3px rgba(20,5,15,.35)}
+@keyframes burst{0%{transform:translate(var(--sx,0),var(--sy,0)) scale(.15);opacity:0}12%{opacity:1}42%{transform:translate(0,0) scale(1) rotate(50deg);opacity:1}100%{transform:translate(var(--fx,0),var(--fy,-60px)) scale(.85) rotate(150deg);opacity:0}}
+.env-stage.opening .pet{animation:burst 1.7s cubic-bezier(.22,.7,.3,1) .12s both}
 .env-stage.done{opacity:0;visibility:hidden}
-.env{position:relative;width:min(86vw,380px,calc(64svh * .72));aspect-ratio:.72;perspective:1400px;transition:transform 1.1s cubic-bezier(.45,0,.2,1) 1.35s,opacity .8s ease 1.6s}
+.env::before{content:"";position:absolute;left:2%;right:2%;top:3%;bottom:1%;border-radius:14px;box-shadow:0 26px 44px -10px rgba(12,3,10,.6),0 6px 12px rgba(12,3,10,.3);z-index:-1;transition:opacity .4s}
+.env-stage.opening .env::before{opacity:.5}
+.env{position:relative;flex:none;width:min(84vw,370px,calc((100svh - 250px) * .72));aspect-ratio:.72;perspective:1400px;transition:transform 1.1s cubic-bezier(.45,0,.2,1) 1.35s,opacity .8s ease 1.6s}
 .env-stage.opening .env{transform:translateY(16%) scale(.94)}
 .env-stage.done .env{opacity:0}
 .env svg.paper{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -69,9 +97,9 @@ a{color:inherit}
 .env-stage.opening .seal{animation:sealOff .7s cubic-bezier(.3,0,.3,1) forwards}
 @keyframes sealOff{0%{transform:none;opacity:1}30%{transform:scale(1.08)}100%{transform:translateY(-14px) scale(.82);opacity:0}}
 .env-stage.opening .seal::after{display:none}
-.env-names{position:absolute;left:0;right:0;bottom:10%;z-index:2;text-align:center;color:#efe5dc;pointer-events:none}
-.env-names b{display:block;white-space:nowrap;font:700 clamp(40px,11.5vw,52px)/.95 var(--script);text-shadow:-1px -1px 0 rgba(255,255,255,.9),1.2px 1.6px 1.5px rgba(120,96,90,.45)}
-.env-names i{display:block;margin-top:6px;font:600 14px/1 var(--serif);letter-spacing:.32em;color:#e9ded4;text-shadow:-1px -1px 0 #fff,1px 1px 1px rgba(120,96,90,.45)}
+.env-names{position:absolute;left:0;right:0;bottom:10%;z-index:2;text-align:center;color:#ae8645;pointer-events:none}
+.env-names b{display:block;white-space:nowrap;font:700 clamp(40px,11.5vw,52px)/.95 var(--script);text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(110,80,40,.22)}
+.env-names i{display:block;margin-top:8px;font:600 13px/1 var(--serif);letter-spacing:.34em;text-indent:.34em;color:#a98d68;text-shadow:0 1px 0 #fff}
 .hint{position:absolute;left:0;right:0;bottom:max(18px,3svh);text-align:center;font:italic 17px var(--serif);color:var(--mauve);letter-spacing:.02em;animation:breathe 2.4s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.45}}
 .env-stage.opening .hint{opacity:0;animation:none;transition:opacity .3s}
@@ -85,6 +113,8 @@ a{color:inherit}
       <linearGradient id="pearlFlap" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#f1e9e1"/><stop offset="1" stop-color="#fbf6f1"/>
       </linearGradient>
+      <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .33  0 0 0 .55 0"/></filter>
+      <linearGradient id="pocket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ddd1" stop-opacity="0"/><stop offset="1" stop-color="#e2d4c6" stop-opacity=".55"/></linearGradient>
       <filter id="emboss" x="-5%" y="-5%" width="110%" height="110%">
         <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
         <feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".85" specularExponent="16" lighting-color="#ffffff" result="s"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>
@@ -110,6 +140,17 @@ a{color:inherit}
       </g>
     </defs>
   </svg>
+  <div class="env-frame" aria-hidden="true">
+    <svg class="c1" viewBox="0 0 60 60"><path d="M4 56V18C4 10 10 4 18 4H56" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 40C10 22 22 10 40 10" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/><path d="M22 22C28 16 34 16 38 20C32 22 28 26 22 22Z" fill="currentColor"/></svg>
+    <svg class="c2" viewBox="0 0 60 60"><path d="M4 56V18C4 10 10 4 18 4H56" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 40C10 22 22 10 40 10" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/><path d="M22 22C28 16 34 16 38 20C32 22 28 26 22 22Z" fill="currentColor"/></svg>
+    <svg class="c3" viewBox="0 0 60 60"><path d="M4 56V18C4 10 10 4 18 4H56" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 40C10 22 22 10 40 10" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/><path d="M22 22C28 16 34 16 38 20C32 22 28 26 22 22Z" fill="currentColor"/></svg>
+    <svg class="c4" viewBox="0 0 60 60"><path d="M4 56V18C4 10 10 4 18 4H56" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 40C10 22 22 10 40 10" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/><path d="M22 22C28 16 34 16 38 20C32 22 28 26 22 22Z" fill="currentColor"/></svg>
+  </div>
+  <header class="env-head">
+    <img src="img/ganesh.png" alt="">
+    <p class="gn">॥ श्री गणेशाय नमः ॥</p>
+    <p class="sv">SHUBH VIVAAH</p>
+  </header>
   <div class="env" id="env">
     <svg class="paper" viewBox="0 0 360 500" preserveAspectRatio="none" aria-hidden="true">
       <rect x="0" y="0" width="360" height="500" rx="10" fill="url(#pearl)"/>
@@ -123,6 +164,10 @@ a{color:inherit}
         <use href="#lotus" transform="translate(56 470) scale(.45)"/>
         <use href="#lotus" transform="translate(304 470) scale(.45)"/>
       </g>
+      <!-- pocket construction -->
+      <path d="M0 500L180 268L360 500Z" fill="url(#pocket)"/>
+      <path d="M2 8L166 258M358 8L194 258" stroke="rgba(150,128,120,.16)" stroke-width="1"/>
+      <rect x="0" y="0" width="360" height="500" rx="10" filter="url(#grain)" opacity=".18"/>
       <!-- pocket edges -->
       <path d="M0 500L180 268L360 500" fill="none" stroke="rgba(150,128,120,.28)" stroke-width="1.4"/>
       <path d="M0 500L180 268L360 500" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1" transform="translate(0 1.4)"/>
@@ -130,6 +175,7 @@ a{color:inherit}
     <div class="flap" aria-hidden="true">
       <svg viewBox="0 0 360 280" preserveAspectRatio="none">
         <path d="M2 4Q2 0 8 0H352Q358 0 358 4L188 272Q180 282 172 272Z" fill="url(#pearlFlap)" stroke="rgba(150,128,120,.3)" stroke-width="1.2"/>
+        <path d="M10 3H350L184 265Q180 270 176 265Z" fill="none" stroke="#d8bb83" stroke-width=".9" opacity=".75"/>
         <g filter="url(#emboss)" fill="#f3ebe4">
           <path d="M30 14H330L182 248Z" fill="none" stroke="#f3ebe4" stroke-width="2"/>
           <use href="#lotus" transform="translate(180 120) scale(.95)"/>
@@ -141,9 +187,22 @@ a{color:inherit}
     <div class="ribbon t" aria-hidden="true"></div>
     <div class="ribbon b" aria-hidden="true"></div>
     <button class="seal" id="seal" type="button" aria-label="Tap the seal to open the invitation"><img src="img/seal.png" alt=""></button>
+    <div class="scatter" aria-hidden="true">
+      <i class="pet" style="left:-8%;top:9%;--w:24px;--r:-30deg;--fx:-80px;--fy:-90px"></i>
+      <i class="pet" style="left:93%;top:-3%;--w:20px;--r:40deg;--fx:80px;--fy:-100px"></i>
+      <i class="pet" style="left:96%;top:72%;--w:26px;--r:110deg;--fx:90px;--fy:60px"></i>
+      <i class="pet" style="left:-7%;top:84%;--w:19px;--r:-80deg;--fx:-90px;--fy:50px"></i>
+      <i class="pet" style="left:22%;top:100%;--w:15px;--r:20deg;--fx:-40px;--fy:80px"></i>
+      <i class="pet j" style="left:98%;top:33%;--fx:70px;--fy:-20px"></i>
+      <i class="pet j" style="left:-4%;top:47%;--fx:-70px;--fy:10px"></i>
+      <i class="pet j" style="left:80%;top:101%;--fx:40px;--fy:70px"></i>
+    </div>
     <div class="env-names" aria-hidden="true"><b>Manika &amp;<br>Srinat Krishna</b><i>19 · 01 · 2027</i></div>
   </div>
-  <p class="hint" aria-hidden="true">Tap the seal to open</p>
+  <div class="env-foot" aria-hidden="true">
+    <p class="tap"><i></i>Tap the seal to open</p>
+    <small>Tuesday · 19 January 2027 · Ajmer</small>
+  </div>
 </section>
 
 <!-- ============ ACT 2: Shubh Vivaah book ============ -->
@@ -549,6 +608,13 @@ main{width:var(--col);margin:0 auto;background:linear-gradient(180deg,#f7ebe8 0%
   // act 1: seal
   $('#seal').addEventListener('click', () => {
     if (envStage.classList.contains('opening')) return;
+    const sb = $('#seal').getBoundingClientRect(), cx = sb.left + sb.width / 2, cy = sb.top + sb.height / 2;
+    envStage.querySelectorAll('.pet').forEach((p, i) => {
+      const b = p.getBoundingClientRect();
+      p.style.setProperty('--sx', (cx - b.left - b.width / 2) + 'px');
+      p.style.setProperty('--sy', (cy - b.top - b.height / 2) + 'px');
+      p.style.animationDelay = (.1 + i * .035) + 's';
+    });
     envStage.classList.add('opening');
     play();
     setTimeout(() => envStage.classList.add('done'), reduce ? 50 : 2300);
