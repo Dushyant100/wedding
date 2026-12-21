@@ -321,7 +321,7 @@ main{width:var(--col);margin:0 auto;background:linear-gradient(180deg,#f7ebe8 0%
   <!-- Pull to reveal -->
   <style>
   .reveal-sec{padding-top:40px}
-  .scroll{position:relative;width:88%;margin:22px auto 0;user-select:none;-webkit-user-select:none;touch-action:none}
+  .scroll{position:relative;width:88%;margin:22px auto 0;user-select:none;-webkit-user-select:none}
   .rod{position:relative;height:22px;margin:0 -10px;border-radius:11px;background:linear-gradient(180deg,#f5dea8 0%,#d8ae5c 45%,#9c7330 100%);box-shadow:0 3px 6px rgba(90,60,20,.3);z-index:2}
   .rod::before,.rod::after{content:"";position:absolute;top:-5px;width:22px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f8e6b8,#b98c3f 60%,#7d5a22)}
   .rod::before{left:-12px}.rod::after{right:-12px}
@@ -420,7 +420,7 @@ main{width:var(--col);margin:0 auto;background:linear-gradient(180deg,#f7ebe8 0%
     </div>
     <div class="rail" id="rail" aria-label="Wedding functions" tabindex="0">
       <article class="card" style="--tint:linear-gradient(160deg,#fbe3b8,#f2c98a)">
-        <div class="top"><span class="num">I</span><img src="img/kalash.png" alt=""></div>
+        <div class="top"><span class="num">I</span><img class="scene" src="img/kalash2.png" alt="Decorated mangal kalash with diyas"></div>
         <div class="body"><p class="when">Saturday · 16 January 2027</p><h3>Shubh Lagan</h3><p class="time">12.00 noon</p><p class="where">At our Residence</p></div>
       </article>
       <article class="card" style="--tint:linear-gradient(160deg,#fdf0b0,#f4cf52)">
@@ -432,7 +432,7 @@ main{width:var(--col);margin:0 auto;background:linear-gradient(180deg,#f7ebe8 0%
         <div class="body"><p class="when">Tuesday · 19 January 2027</p><h3>Welcome of Barat</h3><p class="time">7.00 p.m.</p><p class="where">Hotel Merwara Estate</p></div>
       </article>
       <article class="card" style="--tint:linear-gradient(160deg,#f3e6c9,#e2cc9c)">
-        <div class="top"><span class="num">IV</span><img src="img/cloche.png" alt=""></div>
+        <div class="top"><span class="num">IV</span><img class="scene" src="img/cloche2.png" alt="Royal serving cloche on a thali"></div>
         <div class="body"><p class="when">Tuesday · 19 January 2027</p><h3>Dinner</h3><p class="time">7.00 p.m.</p><p class="where">Hotel Merwara Estate</p></div>
       </article>
       <article class="card" style="--tint:linear-gradient(160deg,#fbd6c4,#f0a98e)">
@@ -673,15 +673,18 @@ main{width:var(--col);margin:0 auto;background:linear-gradient(180deg,#f7ebe8 0%
     petals(26);
     setTimeout(() => { paper.style.height = 'auto'; }, 950);
   };
-  tassel.addEventListener('pointerdown', e => { if (open) return; dragging = true; moved = 0; startY = e.clientY; paper.style.transition = 'none'; tassel.setPointerCapture(e.pointerId); });
+  let lastY = 0;
+  tassel.addEventListener('pointerdown', e => { if (open) return; dragging = true; moved = 0; startY = lastY = e.clientY; paper.style.transition = 'none'; tassel.setPointerCapture(e.pointerId); });
   tassel.addEventListener('pointermove', e => {
     if (!dragging) return;
+    if (e.clientY < startY) { scrollBy(0, lastY - e.clientY); lastY = e.clientY; return; }  // swiping up: just scroll the page
+    lastY = e.clientY;
     moved = Math.max(0, e.clientY - startY);
     paper.style.height = Math.min(full(), moved * 1.4) + 'px';
   });
   const end = () => {
     if (!dragging) return; dragging = false;
-    if (moved < 6 || moved * 1.4 > full() * .3) openScroll();
+    if ((moved < 6 && Math.abs(lastY - startY) < 6) || moved * 1.4 > full() * .3) openScroll();
     else { paper.style.transition = 'height .4s ease'; paper.style.height = '0px'; }
   };
   tassel.addEventListener('pointerup', end);
